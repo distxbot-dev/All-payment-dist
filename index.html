@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Digital - DANA, GoPay, SeaBank & QRIS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        header {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .method {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .method h3 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.4rem;
+        }
+
+        .method-content {
+            margin-top: 15px;
+        }
+
+        .method p {
+            margin: 8px 0;
+            font-size: 1rem;
+        }
+
+        .method strong {
+            color: #6a11cb;
+        }
+
+        .qris-container {
+            text-align: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .qris-container h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+        }
+
+        .qris-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .qris-image:hover {
+            transform: scale(1.02);
+        }
+
+        .instructions {
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .instructions h2 {
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Animasi smooth */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .method, .qris-container, .instructions {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .method:nth-child(1) { animation-delay: 0.1s; }
+        .method:nth-child(2) { animation-delay: 0.2s; }
+        .method:nth-child(3) { animation-delay: 0.3s; }
+        .qris-container { animation-delay: 0.4s; }
+        .instructions { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembayaran Digital</h1>
+            <p>Lakukan pembayaran dengan metode yang tersedia di bawah ini</p>
+        </header>
+
+        <div class="payment-methods">
+            <div class="method">
+                <h3>DANA</h3>
+                <div class="method-content">
+                    <p><strong>Nomor:</strong> 081973379998</p>
+                    <p><strong>Atas Nama:</strong> HUMINSA</p>
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>GoPay</h3>
+                <div class="method-content">
+                    <p><strong>Nomor:</strong> 083112073428</p>
+                    <p><strong>Atas Nama:</strong> TIURMA</p>
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>SeaBank</h3>
+                <div class="method-content">
+                    <p><strong>Rekening:</strong> 901945195886</p>
+                    <p><strong>Atas Nama:</strong> TIURMA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="qris-container">
+            <h2>QRIS</h2>
+            <img src="https://img1.pixhost.to/images/8811/642113009_encore.jpg" alt="QR Code Pembayaran" class="qris-image">
+            <p style="margin-top: 15px;"><strong>Scan QR code di atas untuk pembayaran</strong></p>
+        </div>
+
+        <div class="instructions">
+            <h2>Cara Pembayaran</h2>
+            <ol>
+                <li>Pilih metode pembayaran yang diinginkan</li>
+                <li>Salin nomor atau scan QRIS yang tersedia</li>
+                <li>Transfer sesuai dengan jumlah pembayaran Anda</li>
+                <li>Simpan bukti transaksi untuk verifikasi</li>
+                <li>Pembayaran akan diproses dalam waktu 1x24 jam</li>
+            </ol>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Pembayaran Digital. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+</body>
+</html>
